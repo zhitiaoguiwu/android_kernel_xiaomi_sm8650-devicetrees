@@ -2,7 +2,7 @@
 /plugin/;
 
 #include "houji-sm8650.dtsi"
-#include "houji-sm8650-bluetooth.dtsi"
+#include "xiaomi-sm8650-kiwi-bluetooth.dtsi"
 #include "houji-mmrm.dtsi"
 
 / {

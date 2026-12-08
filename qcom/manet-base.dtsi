@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
+#include "xiaomi-sm8650-kiwi-bluetooth.dtsi"
+
 /delete-node/ &xbl_aop_merged_mem;
 
 &{/aliases} {
