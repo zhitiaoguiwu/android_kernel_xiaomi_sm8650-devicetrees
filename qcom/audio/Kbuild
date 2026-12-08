@@ -18,6 +18,8 @@ endif
 ifeq ($(CONFIG_ARCH_PINEAPPLE), y)
 ifeq ($(CONFIG_TARGET_PRODUCT_HOUJI),y)
 dtbo-y += pineapple-audio.dtbo houji-audio.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_MANET),y)
+dtbo-y += pineapple-audio.dtbo manet-audio.dtbo
 else
 dtbo-y += pineapple-audio.dtbo \
                  pineapple-audio-cdp.dtbo \
