@@ -8,7 +8,25 @@
 #include <dt-bindings/phy/qcom,usb3-4nm-qmp-combo.h>
 #undef MANET_REGULATOR_OCP
 
+&tlmm {
+	wifi_ctrl_irq: wifi-ctrl-irq-state {
+		pins = "gpio46";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+		input-enable;
+	};
+};
+
 &soc {
+	xiaomi_wifi_gpio {
+		compatible = "xiaomi,xiaomi-wifi";
+		gpio = <&tlmm 46 0>;
+		debounce-time = <30>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&wifi_ctrl_irq>;
+	};
+
 	xiaomi_touch {
 		compatible = "xiaomi-touch";
 		status = "ok";
