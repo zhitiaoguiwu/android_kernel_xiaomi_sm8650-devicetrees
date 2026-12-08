@@ -20,6 +20,8 @@ ifneq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-$(CONFIG_ARCH_PINEAPPLE) += display/pineapple-sde.dtbo
 ifeq ($(CONFIG_TARGET_PRODUCT_HOUJI),y)
 dtbo-$(CONFIG_ARCH_PINEAPPLE) += display/houji-sde-display-mtp-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_MANET),y)
+dtbo-$(CONFIG_ARCH_PINEAPPLE) += display/manet-sde-display-mtp-overlay.dtbo
 else
 dtbo-$(CONFIG_ARCH_PINEAPPLE) += \
 		display/pineapple-sde-display-rumi-overlay.dtbo \
