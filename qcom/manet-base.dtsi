@@ -1,0 +1,79 @@
+// SPDX-License-Identifier: GPL-2.0-only
+
+/delete-node/ &xbl_aop_merged_mem;
+
+&{/aliases} {
+	i2c2 = &qupv3_se8_i2c;
+	i2c3 = &qupv3_hub_i2c4;
+};
+
+&reserved_memory {
+	dump_display_region@816e0000 {
+		no-map;
+		reg = <0 0x816e0000 0 0x800>;
+	};
+
+	xbl_dtlog_mem: xbl_dtlog_region@81a00000 {
+		no-map;
+		reg = <0 0x81a00000 0 0x40000>;
+	};
+
+	xbl_md_mem: xbl_md_region@81bff000 {
+		no-map;
+		reg = <0 0x81bff000 0 0x1000>;
+	};
+
+	xbl_aop_image_mem: xbl_aop_image_region@81c00000 {
+		no-map;
+		reg = <0 0x81c00000 0 0x60000>;
+	};
+
+	xbl_ramdump_mem: xbl_ramdump_region@84a00000 {
+		no-map;
+		reg = <0 0x84a00000 0 0x200000>;
+	};
+};
+
+&ramoops_mem {
+	/delete-property/ alloc-ranges;
+	/delete-property/ size;
+	reg = <0 0xa7000000 0 0x400000>;
+	console-size = <0x200000>;
+};
+
+&adsp_slpi_mem {
+	reg = <0 0x9df00000 0 0x4680000>;
+};
+
+&qseecom_mem {
+	size = <0 0x1800000>;
+};
+
+&qseecom_ta_mem {
+	size = <0 0x3400000>;
+};
+
+&hwfence_shbuf {
+	reg = <0 0xff100000 0 0x2dd000>;
+};
+
+&oem_vm_mem {
+	/delete-property/ compatible;
+	/delete-property/ reg;
+	/delete-property/ reusable;
+	no-map;
+};
+
+&soc {
+	/delete-node/ disp_rdump_region@d5100000;
+	disp_rdump_region@fc400000 {
+	};
+};
+
+&tlmm {
+	qcom,gpios-reserved = <8 9 10 11 36 37 38 39 42 74>;
+};
+
+&qupv3_se14_4uart {
+	status = "okay";
+};
