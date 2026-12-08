@@ -1,7 +1,14 @@
+#define PINEAPPLE_SPLASH_ADDR 0xfc400000
+#define PINEAPPLE_DISPLAY_RDUMP_NODE disp_rdump_region@fc400000
+#define PINEAPPLE_DISPLAY_RDUMP_SIZE 0x01400000
 #include "pineapple-sde-display.dtsi"
 #include "dsi-panel-n11u-42-02-0a-dsc-cmd.dtsi"
 #include "dsi-panel-r66451-dsc-fhd-plus-video.dtsi"
 
+
+&smmu_sde_unsec {
+	qcom,iommu-dma-addr-pool = <0x00060000 0xfc3a0000 0xfef00000 0x010f0000>;
+};
 
 &soc {
 	display_panel_vddd: display_panel_vddd {
