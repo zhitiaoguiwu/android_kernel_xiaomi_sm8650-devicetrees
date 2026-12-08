@@ -2,6 +2,8 @@ dtbo-$(CONFIG_ARCH_PINEAPPLE)	:= pineapple-camera.dtbo
 dtbo-$(CONFIG_ARCH_PINEAPPLE)	+= pineapple-camera-v2.dtbo
 ifeq ($(CONFIG_TARGET_PRODUCT_HOUJI),y)
 dtbo-$(CONFIG_ARCH_PINEAPPLE)	+= houji-sm8650-camera-sensor.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_MANET),y)
+dtbo-$(CONFIG_ARCH_PINEAPPLE)	+= manet-sm8650-camera-sensor.dtbo
 else
 dtbo-$(CONFIG_ARCH_PINEAPPLE)	+= \
 									pineapple-camera-sensor-cdp.dtbo \
