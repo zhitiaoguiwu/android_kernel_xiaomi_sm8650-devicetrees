@@ -27,6 +27,21 @@
 	};
 };
 
+&pm8550b_haptics {
+	qcom,vmax-mv = <1400>;
+	qcom,custom_vmax_mv = <8500>;
+	qcom,f0-vmax-mv = <2100>;
+	qcom,lra-period-us = <5714>;
+	qcom,lra-f0-min = <160>;
+	qcom,lra-f0-max = <180>;
+	qcom,lra-f0-default = <170>;
+	qcom,lra-f0-cal-count = <570>;
+	qcom,lra_calibration_vmax_hdrm_mv = <1200>;
+	qcom,lra_temp = <1>;
+	qcom,mi_comp_lra = <1800>;
+	status = "okay";
+};
+
 &L16B {
 	regulator-min-microvolt = <3300000>;
 	regulator-max-microvolt = <3300000>;
