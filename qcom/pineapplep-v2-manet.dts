@@ -1,0 +1,2 @@
+#include "pineapplep-v2.dts"
+#include "manet-base.dtsi"

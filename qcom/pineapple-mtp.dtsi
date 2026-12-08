@@ -251,7 +251,9 @@
 };
 #endif
 
-#if defined(SHENNONG_HOUJI_REGULATOR_OCP)
+#if defined(MANET_REGULATOR_OCP)
+#include "manet-regulator-ocp.dtsi"
+#elif defined(SHENNONG_HOUJI_REGULATOR_OCP)
 &regulator_ocp_notifier {
 	periph-1c1-supply = <&L1B>;
 	periph-1c2-supply = <&L2B>;

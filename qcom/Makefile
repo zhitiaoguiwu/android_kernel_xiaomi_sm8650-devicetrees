@@ -18,6 +18,11 @@ HOUJI_BASE_DTB := pineapple-houji.dtb pineapple-v2-houji.dtb \
 		 pineapplep-houji.dtb pineapplep-v2-houji.dtb
 dtb-$(CONFIG_ARCH_PINEAPPLE) += $(HOUJI_BASE_DTB) houji-sm8650-overlay.dtbo
 pineapple-overlays-dtb-$(CONFIG_ARCH_PINEAPPLE) += $(HOUJI_BASE_DTB) houji-sm8650-overlay.dtbo
+else ifeq ($(CONFIG_TARGET_PRODUCT_MANET),y)
+MANET_BASE_DTB := pineapple-manet.dtb pineapple-v2-manet.dtb \
+		  pineapplep-manet.dtb pineapplep-v2-manet.dtb
+dtb-$(CONFIG_ARCH_PINEAPPLE) += $(MANET_BASE_DTB) manet-sm8650-overlay.dtbo
+pineapple-overlays-dtb-$(CONFIG_ARCH_PINEAPPLE) += $(MANET_BASE_DTB) manet-sm8650-overlay.dtbo
 else
 PINEAPPLE_BASE_DTB += pineapple-v2.dtb pineapple-qcm.dtb
 PINEAPPLE_APQ_BASE_DTB += pineapplep-v2.dtb pineapplep-sg-v2.dtb pineappleq-v2.dtb pineapplep-qcs.dtb
