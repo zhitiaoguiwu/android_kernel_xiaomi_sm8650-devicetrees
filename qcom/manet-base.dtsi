@@ -66,6 +66,13 @@
 	no-map;
 };
 
+/* Manet supplies the primary panel's 1.8 V VDDIO from L2G. */
+&L2G {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+	qcom,init-voltage = <1800000>;
+};
+
 &soc {
 	/delete-node/ disp_rdump_region@d5100000;
 	disp_rdump_region@fc400000 {
