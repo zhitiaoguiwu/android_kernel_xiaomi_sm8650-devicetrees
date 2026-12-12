@@ -1,5 +1,76 @@
 // SPDX-License-Identifier: GPL-2.0-only
 
+#include "pineapple-audio-overlay.dtsi"
+
+&spf_core_platform {
+	cdc_sec_tdm_gpios: sec_tdm_pinctrl {
+		compatible = "qcom,msm-cdc-pinctrl";
+		pinctrl-names = "aud_active", "aud_sleep";
+		pinctrl-0 = <&tdm1_clk_active &tdm1_ws_active
+			     &tdm1_din_active &tdm1_dout_active>;
+		pinctrl-1 = <&tdm1_clk_sleep &tdm1_ws_sleep
+			     &tdm1_din_sleep &tdm1_dout_sleep>;
+		#gpio-cells = <0>;
+	};
+};
+
+/* Manet uses secondary TDM for its CS35L43s instead of SoundWire speakers. */
+&fm_i2s1_gpios {
+	status = "disabled";
+};
+
+&wsa_macro {
+	status = "disabled";
+};
+
+&wsa884x_0220 {
+	status = "disabled";
+};
+
+&wsa884x_0221 {
+	status = "disabled";
+};
+
+&wsa884x_2_0220 {
+	status = "disabled";
+};
+
+&wsa884x_2_0221 {
+	status = "disabled";
+};
+
+&wsa_swr_gpios {
+	status = "disabled";
+};
+
+&wsa2_swr_gpios {
+	status = "disabled";
+};
+
+&wsa_spkr_en02 {
+	status = "disabled";
+};
+
+&wsa_spkr_en13 {
+	status = "disabled";
+};
+
+&cdc_dmic01_gpios {
+	status = "disabled";
+};
+
+&cdc_dmic23_gpios {
+	status = "disabled";
+};
+
+&cdc_dmic45_gpios {
+	status = "disabled";
+};
+
+&cdc_dmic67_gpios {
+	status = "disabled";
+};
+
 &pineapple_snd {
 	qcom,sec-mi2s-gpios = <&cdc_sec_tdm_gpios>;
 	qcom,wcd-disable-legacy-surge;
