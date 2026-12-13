@@ -4,7 +4,9 @@
 */
 #define MANET_REGULATOR_OCP
 #include "manet-pinctrl.dtsi"
+#define MANET_BOARD_THERMISTORS
 #include "xiaomi-sm8650-common.dtsi"
+#undef MANET_BOARD_THERMISTORS
 #include <dt-bindings/phy/qcom,usb3-4nm-qmp-combo.h>
 #undef MANET_REGULATOR_OCP
 
@@ -498,6 +500,19 @@
 				temperature = <125000>;
 				hysteresis = <1000>;
 				type = "passive";
+			};
+
+			skin_msm_config0: skin-msm-config0 {
+				temperature = <60000>;
+				hysteresis = <10000>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			gpu_dump_skip {
+				trip = <&skin_msm_config0>;
+				cooling-device = <&gpu_dump_skip_cdev 1 1>;
 			};
 		};
 	};

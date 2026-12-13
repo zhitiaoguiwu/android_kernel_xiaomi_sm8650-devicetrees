@@ -81,6 +81,8 @@
 		qcom,adc-tm-type = <1>;
 	};
 
+	/* Manet supplies its own board ADC channels and matching thermal zones. */
+#ifndef MANET_BOARD_THERMISTORS
 	pm8550_msm_therm {
 		reg = <PM8550_ADC5_GEN3_AMUX_THM1_100K_PU>;
 		label = "pm8550_msm_therm";
@@ -143,6 +145,7 @@
 		qcom,adc-tm-type = <1>;
 	};
 
+#endif
 	pm8550b_chg_temp {
 		reg = <PM8550B_ADC5_GEN3_CHG_TEMP>;
 		label = "pm8550b_chg_temp";
@@ -185,6 +188,7 @@
 };
 
 &thermal_zones {
+#ifndef MANET_BOARD_THERMISTORS
 	skin-msm-therm {
 		polling-delay-passive = <0>;
 		polling-delay = <0>;
@@ -331,6 +335,7 @@
 		};
 	};
 
+#endif
 	xo-therm {
 		polling-delay-passive = <0>;
 		polling-delay = <0>;
